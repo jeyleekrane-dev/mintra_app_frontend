@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       home: LandingPage(),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        textTheme:  TextTheme(headlineSmall: TextStyle(fontSize: 14.5, letterSpacing: 0.15, color: AppColors.headlineSmallColor))
+        textTheme:  TextTheme(headlineSmall: TextStyle(fontSize: 10.0, letterSpacing: 0.2, color: AppColors.headlineSmallColor),bodySmall: TextStyle(fontSize: 12.0, letterSpacing: 0.15, color: AppColors.textColor1), bodyMedium: TextStyle(fontSize: 14.5, letterSpacing: 0.15, color: AppColors.textColor1))
       ),
     );
   }
