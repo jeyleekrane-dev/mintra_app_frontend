@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:wiseme/features/registeration_page/registeration_controller/registration_controller.dart';
+import 'package:wiseme/features/registeration_page/registration_page.dart';
 import 'package:wiseme/foundation/themes/colors/colors.dart';
 import '../../foundation/button_to_be_used_on_clicking/button_to_be_used_every_where.dart';
 import '../../foundation/button_to_be_used_on_clicking/controller _for_the_circulation_animation_when_the_button_is_pressed/controller_when_u_tap_on_the_button.dart';
 import 'controller to hide and unhide a password/controller_to_hide_and_unhide_the_eye_icon_of_the_password_fiield.dart';
-
 
 class LoginThatAppearsWhenUClickedTheLoginSignUp extends StatelessWidget {
   const LoginThatAppearsWhenUClickedTheLoginSignUp({super.key});
@@ -13,6 +14,7 @@ class LoginThatAppearsWhenUClickedTheLoginSignUp extends StatelessWidget {
   Widget build(BuildContext context) {
     ControllerToHidePassword controllerToHidePassword = Get.put(ControllerToHidePassword());
     CircularRotation  circularRotation = Get.put(CircularRotation());
+    RegistrationController registrationController = Get.put(RegistrationController());
     return SingleChildScrollView(
       child: Container(
         height: Get.height / 2,
@@ -187,9 +189,11 @@ class LoginThatAppearsWhenUClickedTheLoginSignUp extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 10.0,),
-                Obx(()=> ButtonToBeUsedEveryWhere(text: "Login", onTap:  circularRotation.isLoading.value?null :circularRotation.login,),),
+                ButtonToBeUsedEveryWhere(text: "Login", onPressed:  circularRotation.login, isLoading: circularRotation.isLoading,),
                 SizedBox(height: 10.0,),
-                ButtonToBeUsedEveryWhere(text: "Create Account",),
+                ButtonToBeUsedEveryWhere(text: "Create Account", onPressed: () {
+                  Get.to(()=>RegistrationPage());
+                }, isLoading: registrationController.isRegistrationLoading,)
               ],
             ),
           ],

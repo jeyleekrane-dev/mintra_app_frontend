@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:wiseme/features/Network_call_api_settings/network_handler_and_aip_call.dart';
+import 'package:wiseme/features/landing_page/landing_page_bottom_navigation.dart';
+// import 'package:wiseme/features/landing_page/landing_page_bottom_navigation.dart';
 import 'package:wiseme/features/login/model/login_model_class.dart';
 
 import '../../../features/homepage/homepage.dart';
@@ -32,17 +34,17 @@ class CircularRotation extends GetxController{
 
       var response = await NetworkHandler.post(
         registerModelToJson(loginModel),
-        'token/login/',
+        'jwt/create/',
       );
 
       var data = jsonDecode(response);
 
       // correct key from DRF
-      await NetworkHandler.storeToken(data["auth_token"]);
-      if (data["auth_token"] != null) {
+      await NetworkHandler.storeToken(data["access"]);
+      if (data["access"] != null) {
         Get.snackbar("Login Success", "Successfully logged in");
-        Get.to(() => Homepage());
-        // print(data["auth_token"]);
+        Get.offAll(() =>LandingPage());
+        print(data["access"]);
       } else {
         Get.snackbar("Login Error", "Invalid email or password");
       }

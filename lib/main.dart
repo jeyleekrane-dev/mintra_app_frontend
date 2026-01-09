@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wiseme/foundation/themes/colors/colors.dart';
 
+import 'features/cart_page/cart_page.dart';
 import 'features/landing_page/landing_page_bottom_navigation.dart';
 
 void main() {
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Mantra',
+      title: 'bicycle Shop',
       home: LandingPage(),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

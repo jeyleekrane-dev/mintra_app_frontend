@@ -11,15 +11,29 @@ class NetworkHandler {
     return response.body ;
   }
  static Uri buildUrl (String endPoint){
-    String host = "http://192.168.0.167:8000/api/v1/";
+    String host = "http://10.207.223.240:8000/api/v1/";
     final apiPath = host + endPoint ;
     return Uri.parse(apiPath);
 
   }
-  static  Future<void>  storeToken (String auth_token)async{
-    await storage.write(key: "auth_token", value: auth_token);
+  static Future <dynamic> get (String endPoint, String? token) async{
+    var response = await client.get(buildUrl(endPoint),headers: {
+      "Content-Type" : "application/json",
+      "Authorization": "Bearer $token",
+    });
+    return response.body ;
   }
-  static Future  <String?>getToken (String auth_token) async {
-   return await storage.read(key: "auth_token");
+  static  Future <void>  storeToken (String token)async{
+    await storage.write(key: "access", value: token);
   }
+  static  Future <void>  storeRefreshToken (String token)async{
+    await storage.write(key: "refresh", value: token);
+  }
+  static Future  <String?>getToken () async {
+   return await storage.read(key: "access");
+  }
+  static Future  <String?>getRefreshToken () async {
+    return await storage.read(key: "refresh");
+  }
+
 }

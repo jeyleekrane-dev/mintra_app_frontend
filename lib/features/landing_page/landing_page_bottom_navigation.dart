@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wiseme/features/cart_page/cart_page.dart';
 import 'package:wiseme/features/homepage/homepage.dart';
+import 'package:wiseme/features/landing_page/controllers/landing_page_controller_when_user_has_token.dart';
 import 'package:wiseme/features/search_page/search_page.dart';
 import 'package:wiseme/features/user_profile_page/user_profile%20page.dart';
 import '../../foundation/bottom_navigation_bar_spicons/bottom_navigation_sp_icons.dart';
@@ -14,6 +15,7 @@ class LandingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     LandingPageBottomNavigationController  landingPageBottomNavigationController = Get.put(LandingPageBottomNavigationController());
+    LandingPageControllerWhenUserHasToken landingPageControllerWhenUserHasToken = Get.put(LandingPageControllerWhenUserHasToken());
     return Scaffold(
       body: Obx(()=>pages[landingPageBottomNavigationController.currentIndex.toInt()]),
       bottomNavigationBar: Obx(()=>  BottomNavigationBar(
